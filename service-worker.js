@@ -1,4 +1,4 @@
-const CACHE_NAME = "midlyegg-pos-v5";
+const CACHE_NAME = "midlyegg-v5.1";
 
 const CACHE_FILES = [
   "./",
@@ -7,6 +7,7 @@ const CACHE_FILES = [
   "./app.js",
   "./config.js",
   "./manifest.json",
+  "./icons/icon.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];
@@ -103,7 +104,7 @@ self.addEventListener(
 
       const version =
         CACHE_NAME.match(
-          /v\d+$/
+          /v\d+(?:\.\d+)*/
         )?.[0] || CACHE_NAME;
 
       event.source?.postMessage({
